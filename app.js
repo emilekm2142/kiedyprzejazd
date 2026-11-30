@@ -58,14 +58,23 @@ let data = null;
 let windows = [];  // {start, end, trains:[{at, p}]}
 let shown = PAGE;
 let builtDay = 0;
+let ci = 0;        // indeks wybranego przejazdu w data.crossings
+const STORE = 'przejazd';
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* tryb prywatny */ } },
+};
 
 function build() {
   const events = [];
   builtDay = dayKey(Date.now());
   const from = toEpoch(String(builtDay), 0) - 3600e3; // od początku dzisiejszego dnia
   for (const p of data.passes) {
+    const t = p.t[ci];
+    if (t == null) continue;
     for (const i of p.d) {
-      const at = toEpoch(data.days[i], p.t);
+      const at = toEpoch(data.days[i], t);
       if (at >= from) events.push({ at, p });
     }
   }
@@ -166,8 +175,52 @@ async function load() {
   }
   const last = data.days[data.days.length - 1];
   $('source').textContent = `Rozkład ważny do ${last.slice(6)}.${last.slice(4, 6)}.${last.slice(0, 4)} · źródło: ${data.source}`;
+  setupPicker();
+}
+
+const LINES = { 3: 'Linia 3 · Poznań – Zbąszynek', 357: 'Linia 357 · Luboń – Wolsztyn' };
+
+function showCrossing() {
+  const c = data.crossings[ci];
+  $('place').textContent = c.place;
+  $('sub').textContent = `${c.street} · linia ${c.line} · km ${c.km}`;
+  document.title = `Przejazd ${c.place}, ${c.street}`;
+  store.set(STORE + '.place', c.place);
+  store.set(STORE + '.sub', $('sub').textContent);
+}
+
+function setupPicker() {
+  const sel = $('crossing');
+  const groups = {};
+  data.crossings.forEach((c, i) => {
+    if (!groups[c.line]) {
+      groups[c.line] = document.createElement('optgroup');
+      groups[c.line].label = LINES[c.line] || `Linia ${c.line}`;
+      sel.appendChild(groups[c.line]);
+    }
+    groups[c.line].appendChild(new Option(`${c.place} — ${c.street}`, c.id));
+  });
+  const saved = data.crossings.findIndex((c) => c.id === store.get(STORE));
+  ci = saved >= 0 ? saved : 0;
+  sel.value = data.crossings[ci].id;
+  sel.addEventListener('change', () => {
+    ci = Math.max(0, data.crossings.findIndex((c) => c.id === sel.value));
+    store.set(STORE, data.crossings[ci].id);
+    shown = PAGE;
+    showCrossing();
+    build();
+    render();
+    sel.blur();
+  });
+  showCrossing();
   build();
   render();
+}
+
+// Bez mignięcia domyślną nazwą, zanim wczyta się rozkład
+if (store.get(STORE + '.place')) {
+  $('place').textContent = store.get(STORE + '.place');
+  $('sub').textContent = store.get(STORE + '.sub') || '';
 }
 
 $('more').addEventListener('click', () => { shown += PAGE; render(); });

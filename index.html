@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Przejazd Palędzie</title>
-  <meta name="description" content="Czy przejazd kolejowy w Palędziu (gm. Dopiewo) jest zamknięty? Najbliższe zamknięcia wg rozkładu pociągów.">
+  <meta name="description" content="Czy przejazd kolejowy w Palędziu, Dopiewie i okolicy jest zamknięty? Najbliższe zamknięcia wg rozkładu pociągów.">
   <meta name="theme-color" content="#111111">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -16,8 +16,14 @@
 <body>
   <main>
     <header>
-      <h1>przejazd <span>Palędzie</span></h1>
-      <p class="sub">ul. Dworcowa · linia 3 · gm. Dopiewo</p>
+      <h1>przejazd
+        <label class="picker">
+          <span id="place">Palędzie</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          <select id="crossing" aria-label="Wybierz przejazd"></select>
+        </label>
+      </h1>
+      <p class="sub" id="sub">ul. Pocztowa · linia 3 · km 318,706</p>
     </header>
 
     <section id="status" class="tile" aria-live="polite">

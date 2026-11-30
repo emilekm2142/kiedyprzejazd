@@ -1,7 +1,7 @@
 {
-  "name": "Przejazd Palędzie — czy zamknięty?",
+  "name": "Przejazd — czy zamknięty?",
   "short_name": "Przejazd",
-  "description": "Czy przejazd kolejowy w Palędziu (gm. Dopiewo) jest zamknięty i kiedy się zamknie.",
+  "description": "Czy przejazd kolejowy w Palędziu, Dopiewie i okolicy jest zamknięty i kiedy się zamknie.",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",

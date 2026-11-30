@@ -27,7 +27,15 @@ main { max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; }
 
 header { margin-bottom: 22px; }
 h1 { font-size: 2.1rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; text-transform: lowercase; }
-h1 span { display: block; font-size: 2.6rem; }
+.picker { position: relative; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; font-size: 2.6rem; cursor: pointer; }
+.picker #place { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picker .chevron { flex: none; width: .55em; height: .55em; margin-top: .12em; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: square; transition: transform .15s; }
+.picker:hover .chevron { transform: translateY(2px); }
+.picker:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.picker select {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  font-size: 16px; /* bez auto-zoomu na iOS */ -webkit-appearance: none; appearance: none;
+}
 .sub { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
 
 h2 { font-size: 1.6rem; font-weight: 300; margin: 34px 0 10px; text-transform: lowercase; }
