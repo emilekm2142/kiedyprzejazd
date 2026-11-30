@@ -1,0 +1,55 @@
+name: Odśwież rozkład i wdróż
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 2 * * 1,4"   # poniedziałek i czwartek, ~3:17 czasu PL
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Wygeneruj rozkład
+        run: python3 tools/build_schedule.py
+
+      - name: Zapisz rozkład w repo
+        run: |
+          if ! git diff --quiet -- data/schedule.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/schedule.json
+            git commit -m "Aktualizacja rozkładu $(date -u +%F)"
+            git push
+          fi
+
+      - name: Przygotuj stronę
+        run: |
+          mkdir _site
+          cp -r index.html style.css app.js sw.js manifest.webmanifest icons data _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

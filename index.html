@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Przejazd Palędzie</title>
+  <meta name="description" content="Czy przejazd kolejowy w Palędziu (gm. Dopiewo) jest zamknięty? Najbliższe zamknięcia wg rozkładu pociągów.">
+  <meta name="theme-color" content="#111111">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>przejazd <span>Palędzie</span></h1>
+      <p class="sub">ul. Dworcowa · linia 3 · gm. Dopiewo</p>
+    </header>
+
+    <section id="status" class="tile" aria-live="polite">
+      <p class="q">zamknięty?</p>
+      <p class="answer" id="answer">…</p>
+      <p class="when" id="when"></p>
+    </section>
+
+    <section id="next" class="row">
+      <div class="tile small">
+        <p class="label" id="next-label">następne zamknięcie</p>
+        <p class="big" id="next-time">--:--</p>
+        <p class="meta" id="next-train"></p>
+      </div>
+      <div class="tile small">
+        <p class="label">pociągów dziś</p>
+        <p class="big" id="today-count">–</p>
+        <p class="meta" id="today-left"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>harmonogram</h2>
+      <ol id="list" class="list"></ol>
+      <button id="more" class="more" type="button">pokaż więcej</button>
+    </section>
+
+    <footer>
+      <p>Czasy szacowane z rozkładu jazdy PKP PLK (zamknięcie ok. 2½ min przed przejazdem pociągu).
+        Rozkład nie obejmuje pociągów towarowych, opóźnień ani przejazdów nieplanowych — rogatki mogą być opuszczone także poza harmonogramem.</p>
+      <p id="source"></p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
