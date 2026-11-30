@@ -21,7 +21,7 @@ import sys
 import urllib.request
 import zipfile
 from collections import defaultdict
-from datetime import datetime, timezone
+
 from pathlib import Path
 
 GTFS_URL = "https://mkuran.pl/gtfs/polish_trains.zip"
@@ -161,7 +161,6 @@ def main():
 
     feed = next(rows(zf, "feed_info.txt"), {})
     out = {
-        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "PKP PLK via mkuran.pl/gtfs (" + feed.get("feed_version", "") + ")",
         "crossing": {"ref": "003 318 706", "line": 3, "km": "318,706",
                      "lat": lat0, "lon": lon0},
